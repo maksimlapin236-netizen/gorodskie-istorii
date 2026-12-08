@@ -11,4 +11,5 @@ $('ticket').onclick=()=>download('План-экскурсии.txt',['Город�
 let itinerary=[];for(const stop of ['Казанская площадь','Банковский мост','Набережная Мойки','Исаакиевская площадь']){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.style.display='inline';l.append(c,' '+stop);$('stops').append(l);c.onchange=()=>{itinerary=c.checked?[...itinerary,stop]:itinerary.filter(x=>x!==stop);$('route').textContent=itinerary.join(' → ');$('export').disabled=!itinerary.length}}
 $('export').onclick=()=>download('Моя-прогулка.txt',['Городские истории',...itinerary.map((s,i)=>(i+1)+'. '+s)]);
 function showNote(s){const li=document.createElement('li');li.textContent=s;$('notes').append(li)}let notes=[];try{notes=JSON.parse(localStorage.getItem('city-walk-notes')||'[]');notes.forEach(showNote)}catch{}$('review').onsubmit=e=>{e.preventDefault();const s=$('note').value.trim();if(!s)return;notes.push(s);showNote(s);try{localStorage.setItem('city-walk-notes',JSON.stringify(notes))}catch{showNote('Запись доступна до закрытия страницы.')}e.target.reset()};
-</script></html>
+</script><!-- Обновление публикации GitHub Pages -->
+</html>
